@@ -3,14 +3,14 @@ from pathlib import Path
 
 from core.feature.email_classifier import classify
 from core.feature.prompt_loader import load_prompt_config
-from core.providers.base import ProviderResponse
+from core.llm.client import LLMResponse
 
 PROMPTS_DIR = Path(__file__).resolve().parents[3] / "prompts"
 
 
-class _FakeProvider:
-    def generate(self, prompt: str, **params) -> ProviderResponse:
-        return ProviderResponse(
+class _FakeClient:
+    def generate(self, prompt: str, **params) -> LLMResponse:
+        return LLMResponse(
             text=json.dumps({"category": "technical", "summary": "App crash"}),
             input_tokens=1,
             output_tokens=1,
@@ -21,6 +21,6 @@ class _FakeProvider:
 def test_v1_prompt_loads_and_classifies_end_to_end():
     prompt_config = load_prompt_config(PROMPTS_DIR / "v1.yaml")
 
-    result = classify("The app keeps crashing.", prompt_config, _FakeProvider())
+    result = classify("The app keeps crashing.", prompt_config, _FakeClient())
 
     assert result.category == "technical"

@@ -5,17 +5,17 @@ from pydantic import ValidationError
 
 from core.feature.email_classifier import ClassificationResult, classify
 from core.feature.prompt_loader import PromptConfig
-from core.providers.base import ProviderResponse
+from core.llm.client import LLMResponse
 
 
-class _FakeProvider:
+class _FakeClient:
     def __init__(self, response_text: str):
         self._response_text = response_text
         self.last_prompt = None
 
-    def generate(self, prompt: str, **params) -> ProviderResponse:
+    def generate(self, prompt: str, **params) -> LLMResponse:
         self.last_prompt = prompt
-        return ProviderResponse(
+        return LLMResponse(
             text=self._response_text,
             input_tokens=10,
             output_tokens=5,
@@ -34,19 +34,19 @@ def _prompt_config():
 
 def test_classify_returns_classification_result():
     response_text = json.dumps({"category": "billing", "summary": "Invoice issue"})
-    provider = _FakeProvider(response_text)
+    client = _FakeClient(response_text)
 
-    result = classify("My invoice is wrong", _prompt_config(), provider)
+    result = classify("My invoice is wrong", _prompt_config(), client)
 
     assert isinstance(result, ClassificationResult)
     assert result.category == "billing"
     assert result.summary == "Invoice issue"
-    assert "My invoice is wrong" in provider.last_prompt
+    assert "My invoice is wrong" in client.last_prompt
 
 
 def test_classify_rejects_invalid_category():
     response_text = json.dumps({"category": "not-a-real-category", "summary": "x"})
-    provider = _FakeProvider(response_text)
+    client = _FakeClient(response_text)
 
     with pytest.raises(ValidationError):
-        classify("Some email", _prompt_config(), provider)
+        classify("Some email", _prompt_config(), client)
