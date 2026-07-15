@@ -1,0 +1,508 @@
+{
+  "version": "v1",
+  "timestamp": "2026-07-14T00:00:00Z",
+  "cases": [
+    {
+      "id": "TC001",
+      "input": "Hi, I noticed I was charged $9 for NoteFlow Pro on the 3rd but I thought I was still on the free trial. Can you explain why I was billed already?",
+      "expected_categories": [
+        "billing_inquiry"
+      ],
+      "expected_summary": "Customer questions why they were billed while believing they were still in the free trial period.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC002",
+      "input": "My card statement shows a charge from 'NTFLW*SUBSCRIPTION' for $29 — is that you? I don't recognize the merchant name.",
+      "expected_categories": [
+        "billing_inquiry"
+      ],
+      "expected_summary": "Customer asks whether an unfamiliar merchant name on their statement corresponds to a NoteFlow charge.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC003",
+      "input": "We're on the Team plan and got billed for 12 seats this month, but we only have 8 team members active. Can you clarify how seat billing works?",
+      "expected_categories": [
+        "billing_inquiry"
+      ],
+      "expected_summary": "Customer asks for clarification on how Team plan seat billing works after being charged for more seats than active members.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC004",
+      "input": "I upgraded from Pro to Team mid-month. Will I be charged the full Team price this cycle or a prorated amount? The invoice doesn't make it clear.",
+      "expected_categories": [
+        "billing_inquiry"
+      ],
+      "expected_summary": "Customer asks whether a mid-month Pro-to-Team upgrade will be billed at the full or prorated rate.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC005",
+      "input": "Our finance department needs a formal invoice with our company tax ID for last month's NoteFlow charge. Where can I get that?",
+      "expected_categories": [
+        "billing_inquiry"
+      ],
+      "expected_summary": "Customer requests a formal invoice with their company's tax ID for a previous charge.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC006",
+      "input": "I signed up for the annual Pro plan expecting $90/year but was charged $108. Can someone check if I was billed at the wrong rate?",
+      "expected_categories": [
+        "billing_inquiry"
+      ],
+      "expected_summary": "Customer asks NoteFlow to verify whether they were charged the wrong annual Pro rate.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC007",
+      "input": "Just a heads up — I noticed your pricing page now says Team is $32/month but I'm still being charged $29. Is that a legacy price or a billing error?",
+      "expected_categories": [
+        "billing_inquiry"
+      ],
+      "expected_summary": "Customer asks whether being charged less than the current listed Team price is a legacy rate or a billing error.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC008",
+      "input": "Can you tell me exactly what date my next NoteFlow Pro renewal charge will go through? I want to make sure funds are available.",
+      "expected_categories": [
+        "billing_inquiry"
+      ],
+      "expected_summary": "Customer asks for the exact date of their next Pro plan renewal charge.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC009",
+      "input": "I added two extra Team seats last week — will that show up as a separate line item on my next invoice or get bundled into the regular monthly charge?",
+      "expected_categories": [
+        "billing_inquiry"
+      ],
+      "expected_summary": "Customer asks whether newly added Team seats will appear as a separate invoice line item or be bundled into the regular charge.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC010",
+      "input": "Oh fantastic, another 'NTFLW*SUBSCRIPTION' charge I definitely remember authorizing. Care to remind me what exactly I'm paying $29 for this time?",
+      "expected_categories": [
+        "billing_inquiry"
+      ],
+      "expected_summary": "Customer sarcastically questions what a recurring $29 charge on their statement is for.",
+      "difficulty": "sarcastic",
+      "notes": "Sarcastic tone wrapped around a legitimate billing question; tests whether tone distracts the classifier from the underlying request."
+    },
+    {
+      "id": "TC011",
+      "input": "I accidentally upgraded to the Team plan instead of Pro last week. I meant to stay on Pro — can I get a refund for the price difference?",
+      "expected_categories": [
+        "refund_request"
+      ],
+      "expected_summary": "Customer requests a refund for the price difference after accidentally upgrading to the wrong plan.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC012",
+      "input": "I didn't use NoteFlow at all this month, I forgot to cancel before the renewal. Could I get this month's $9 refunded since the account was inactive?",
+      "expected_categories": [
+        "refund_request"
+      ],
+      "expected_summary": "Customer requests a refund for a monthly charge on an account they forgot to cancel and never used.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC013",
+      "input": "I was charged twice for my Pro subscription this billing cycle — once on autopay and once when I manually re-entered my card. Please refund the duplicate charge.",
+      "expected_categories": [
+        "refund_request"
+      ],
+      "expected_summary": "Customer requests a refund for a duplicate Pro subscription charge caused by re-entering their card.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC014",
+      "input": "I cancelled my free trial two days before it ended but got charged anyway. Please refund the $9 that was taken.",
+      "expected_categories": [
+        "refund_request"
+      ],
+      "expected_summary": "Customer requests a refund after being charged despite cancelling their trial before it ended.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC015",
+      "input": "We paid for 10 Team seats but only 3 people ever joined the workspace. Can we get a partial refund for the unused seats?",
+      "expected_categories": [
+        "refund_request"
+      ],
+      "expected_summary": "Customer requests a partial refund for Team seats that were paid for but never used.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC016",
+      "input": "I was billed for the annual plan but I actually wanted monthly — this was a mistake on my end, but I'd appreciate a refund so I can resubscribe correctly.",
+      "expected_categories": [
+        "refund_request"
+      ],
+      "expected_summary": "Customer requests a refund for an accidental annual-plan purchase so they can resubscribe to the monthly plan.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC017",
+      "input": "The export feature I upgraded to Pro for turned out to not support the file format I need. Can I get a refund since the plan doesn't do what I needed?",
+      "expected_categories": [
+        "refund_request"
+      ],
+      "expected_summary": "Customer requests a refund because the Pro plan's export feature doesn't support the file format they needed.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC018",
+      "input": "My card was charged for NoteFlow Team even though I clicked 'downgrade to Free' last month. This shouldn't have happened — please refund and confirm the downgrade.",
+      "expected_categories": [
+        "refund_request"
+      ],
+      "expected_summary": "Customer requests a refund and confirmation of a downgrade to Free after being charged for Team despite downgrading.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC019",
+      "input": "I was double-billed after my card was updated mid-cycle — one charge on the old card and one on the new card. Please refund one of them.",
+      "expected_categories": [
+        "refund_request"
+      ],
+      "expected_summary": "Customer requests a refund for one of two charges caused by a mid-cycle card update.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC020",
+      "input": "Refund please, wrong plan.",
+      "expected_categories": [
+        "refund_request"
+      ],
+      "expected_summary": "Customer requests a refund because they were charged for the wrong plan.",
+      "difficulty": "short",
+      "notes": "Extremely terse, no product/plan detail given — tests whether the classifier needs context to route correctly."
+    },
+    {
+      "id": "TC021",
+      "input": "I'd like to cancel my NoteFlow Pro subscription effective immediately. Please confirm once it's done.",
+      "expected_categories": [
+        "cancellation_request"
+      ],
+      "expected_summary": "Customer requests immediate cancellation of their Pro subscription.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC022",
+      "input": "Our team is moving to a different tool, so please cancel our Team plan at the end of this billing cycle.",
+      "expected_categories": [
+        "cancellation_request"
+      ],
+      "expected_summary": "Customer requests cancellation of their Team plan at the end of the current billing cycle.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC023",
+      "input": "I no longer need NoteFlow for my freelance work. How do I cancel my Pro plan?",
+      "expected_categories": [
+        "cancellation_request"
+      ],
+      "expected_summary": "Customer asks how to cancel their Pro plan since they no longer need it.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC024",
+      "input": "Can you cancel my subscription? I've tried doing it myself in settings but the cancel button doesn't seem to do anything.",
+      "expected_categories": [
+        "cancellation_request"
+      ],
+      "expected_summary": "Customer asks support to cancel their subscription after the self-service cancel button failed to work.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC025",
+      "input": "Our startup shut down, so please cancel our Team workspace and all associated seats.",
+      "expected_categories": [
+        "cancellation_request"
+      ],
+      "expected_summary": "Customer requests cancellation of their Team workspace and all seats after their company shut down.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC026",
+      "input": "I want to downgrade from Team to Free — is that the same as cancelling, or do I need to do something else?",
+      "expected_categories": [
+        "cancellation_request"
+      ],
+      "expected_summary": "Customer asks whether downgrading from Team to Free is equivalent to cancelling or requires a separate action.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC027",
+      "input": "Please cancel my auto-renewal for NoteFlow Pro. I still want to use it until the current period ends, just don't want it to renew.",
+      "expected_categories": [
+        "cancellation_request"
+      ],
+      "expected_summary": "Customer requests that auto-renewal be turned off for their Pro plan without ending current access early.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC028",
+      "input": "I'm cancelling because the sync feature never worked reliably for me. Please process the cancellation.",
+      "expected_categories": [
+        "cancellation_request"
+      ],
+      "expected_summary": "Customer requests cancellation, citing unreliable sync as the reason for leaving.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC029",
+      "input": "How do I remove my card from NoteFlow and cancel the subscription at the same time?",
+      "expected_categories": [
+        "cancellation_request"
+      ],
+      "expected_summary": "Customer asks how to remove their payment card and cancel their subscription together.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC030",
+      "input": "I want to cancel my NoteFlow Pro subscription — I only started it last week and haven't really used it. Can I also get a refund for this month since it's been such a short time?",
+      "expected_categories": [
+        "cancellation_request",
+        "refund_request"
+      ],
+      "expected_summary": "Customer requests cancellation of a recently started Pro subscription along with a refund for the short usage period.",
+      "difficulty": "ambiguous",
+      "notes": "Cancellation is the lead request with a refund request attached; a reasonable labeler could pick either as primary. Both categories accepted as correct at eval time."
+    },
+    {
+      "id": "TC031",
+      "input": "My notes stopped syncing between my laptop and phone two days ago. Changes I make on one device don't show up on the other.",
+      "expected_categories": [
+        "technical_issue"
+      ],
+      "expected_summary": "Customer reports that notes have stopped syncing between their laptop and phone.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC032",
+      "input": "The NoteFlow desktop app crashes every time I try to open a notebook with more than 100 notes in it.",
+      "expected_categories": [
+        "technical_issue"
+      ],
+      "expected_summary": "Customer reports the desktop app crashes when opening notebooks with more than 100 notes.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC033",
+      "input": "I can't log in — it keeps saying 'incorrect password' even after I reset it twice.",
+      "expected_categories": [
+        "technical_issue"
+      ],
+      "expected_summary": "Customer reports being unable to log in despite resetting their password twice.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC034",
+      "input": "After the latest app update, all my formatting (bold, bullet points) disappeared from my existing notes.",
+      "expected_categories": [
+        "technical_issue"
+      ],
+      "expected_summary": "Customer reports that note formatting disappeared after the latest app update.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC035",
+      "input": "The search feature has stopped returning any results, even for notes I know exist and contain the exact search term.",
+      "expected_categories": [
+        "technical_issue"
+      ],
+      "expected_summary": "Customer reports that search is returning no results even for notes that should match.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC036",
+      "input": "Exporting to PDF has been failing for the last few days — I just get a spinning loader that never finishes.",
+      "expected_categories": [
+        "technical_issue"
+      ],
+      "expected_summary": "Customer reports that PDF export has been failing with an endless loading spinner.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC037",
+      "input": "My team's shared workspace is showing 'access denied' for everyone except me, even though permissions haven't changed.",
+      "expected_categories": [
+        "technical_issue"
+      ],
+      "expected_summary": "Customer reports that their team's shared workspace shows access denied for everyone but them.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC038",
+      "input": "The mobile app logs me out randomly every few hours, and I have to keep re-entering my password.",
+      "expected_categories": [
+        "technical_issue"
+      ],
+      "expected_summary": "Customer reports the mobile app randomly logs them out every few hours.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC039",
+      "input": "Does NoteFlow support real-time collaborative editing, or is that a Team-only feature? My notes seem to only update after I refresh, so I'm not sure if that's expected or a bug.",
+      "expected_categories": [
+        "technical_issue",
+        "product_inquiry"
+      ],
+      "expected_summary": "Customer asks whether real-time collaborative editing is a Team-only feature or whether the need to refresh indicates a bug.",
+      "difficulty": "ambiguous",
+      "notes": "Reads as a feature-availability question but also describes behavior that could indicate a sync bug; a reasonable labeler could pick either category."
+    },
+    {
+      "id": "TC040",
+      "input": "im having trouble loggin in to noteflow keeps saying wrong pw but its not?? tried resetting twice still broken pls help asap",
+      "expected_categories": [
+        "technical_issue"
+      ],
+      "expected_summary": "Customer reports being unable to log in despite the password being correct and having reset it twice.",
+      "difficulty": "noisy",
+      "notes": "Deliberate typos/lowercase/informal punctuation to test robustness to noisy real-world input."
+    },
+    {
+      "id": "TC041",
+      "input": "Does NoteFlow have an offline mode, or do I need an internet connection to access my notes?",
+      "expected_categories": [
+        "product_inquiry"
+      ],
+      "expected_summary": "Customer asks whether NoteFlow supports offline access to notes.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC042",
+      "input": "What's the actual difference between the Pro and Team plans besides the number of seats?",
+      "expected_categories": [
+        "product_inquiry"
+      ],
+      "expected_summary": "Customer asks what distinguishes the Pro and Team plans beyond seat count.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC043",
+      "input": "Is there a public API for NoteFlow? I'd like to build an integration with our internal tools.",
+      "expected_categories": [
+        "product_inquiry"
+      ],
+      "expected_summary": "Customer asks whether NoteFlow offers a public API for building integrations.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC044",
+      "input": "Can I import my existing notes from Evernote into NoteFlow? If so, is there a size limit?",
+      "expected_categories": [
+        "product_inquiry"
+      ],
+      "expected_summary": "Customer asks whether Evernote notes can be imported into NoteFlow and if there's a size limit.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC045",
+      "input": "Do you have a NoteFlow mobile app for iOS, or is it web-only right now?",
+      "expected_categories": [
+        "product_inquiry"
+      ],
+      "expected_summary": "Customer asks whether an iOS mobile app exists or if NoteFlow is web-only.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC046",
+      "input": "Where are NoteFlow's servers located? We need to know for our company's data residency policy.",
+      "expected_categories": [
+        "product_inquiry"
+      ],
+      "expected_summary": "Customer asks about NoteFlow's server location for their company's data residency requirements.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC047",
+      "input": "Does the Team plan include version history for notes, or is that a separate add-on?",
+      "expected_categories": [
+        "product_inquiry"
+      ],
+      "expected_summary": "Customer asks whether version history is included in the Team plan or sold separately.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC048",
+      "input": "Is there a student discount for NoteFlow Pro? I'm currently on the Free plan and considering upgrading.",
+      "expected_categories": [
+        "product_inquiry"
+      ],
+      "expected_summary": "Customer asks whether a student discount is available for the Pro plan.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC049",
+      "input": "Can multiple people edit the same note at the same time on the Team plan, or does it lock while someone else is editing?",
+      "expected_categories": [
+        "product_inquiry"
+      ],
+      "expected_summary": "Customer asks whether the Team plan supports simultaneous editing or locks notes during edits.",
+      "difficulty": "",
+      "notes": ""
+    },
+    {
+      "id": "TC050",
+      "input": "안녕하세요, I'm considering upgrading to NoteFlow Team. 한국어 지원도 되나요? Does the interface support Korean, or is it English only for now? 감사합니다!",
+      "expected_categories": [
+        "product_inquiry"
+      ],
+      "expected_summary": "Customer asks whether the NoteFlow interface supports Korean before upgrading to the Team plan.",
+      "difficulty": "mixed_language",
+      "notes": "Korean-English mixed email — tests behavior on input the prompt doesn't explicitly anticipate handling."
+    }
+  ]
+}
