@@ -8,7 +8,13 @@ from core.llm.client import OpenRouterClient
 
 
 class ClassificationResult(BaseModel):
-    category: Literal["billing", "technical", "account", "general"]
+    category: Literal[
+        "refund_request",
+        "technical_issue",
+        "cancellation_request",
+        "product_inquiry",
+        "billing_inquiry",
+    ]
     summary: str
 
 

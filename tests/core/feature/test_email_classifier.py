@@ -27,19 +27,21 @@ def _prompt_config():
     return PromptConfig(
         version="v1",
         timestamp="2026-07-14T00:00:00Z",
-        system_prompt="Classify the email into billing/technical/account/general.",
+        system_prompt="Classify the email into one of the 5 NoteFlow support categories.",
         few_shot_examples=[],
     )
 
 
 def test_classify_returns_classification_result():
-    response_text = json.dumps({"category": "billing", "summary": "Invoice issue"})
+    response_text = json.dumps(
+        {"category": "billing_inquiry", "summary": "Invoice issue"}
+    )
     client = _FakeClient(response_text)
 
     result = classify("My invoice is wrong", _prompt_config(), client)
 
     assert isinstance(result, ClassificationResult)
-    assert result.category == "billing"
+    assert result.category == "billing_inquiry"
     assert result.summary == "Invoice issue"
     assert "My invoice is wrong" in client.last_prompt
 
