@@ -4,7 +4,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from core.feature.prompt_loader import PromptConfig
-from core.llm.client import OpenRouterClient
+from core.llm.client import LLMClient
 
 
 class ClassificationResult(BaseModel):
@@ -19,7 +19,7 @@ class ClassificationResult(BaseModel):
 
 
 def classify(
-    email_text: str, prompt_config: PromptConfig, client: OpenRouterClient
+    email_text: str, prompt_config: PromptConfig, client: LLMClient
 ) -> ClassificationResult:
     prompt = _build_prompt(email_text, prompt_config)
     response = client.generate(prompt)
