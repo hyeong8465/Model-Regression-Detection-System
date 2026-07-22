@@ -296,12 +296,11 @@
       "id": "TC030",
       "input": "I want to cancel my NoteFlow Pro subscription — I only started it last week and haven't really used it. Can I also get a refund for this month since it's been such a short time?",
       "expected_categories": [
-        "cancellation_request",
-        "refund_request"
+        "cancellation_request"
       ],
       "expected_summary": "Customer requests cancellation of a recently started Pro subscription along with a refund for the short usage period.",
       "difficulty": "ambiguous",
-      "notes": "Cancellation is the lead request with a refund request attached; a reasonable labeler could pick either as primary. Both categories accepted as correct at eval time."
+      "notes": "Single underlying event (a cancellation with a refund tied to it) with one correct routing destination. Ambiguity is in which category leads, not in the number of distinct requests: a labeler could route this as cancellation_request or refund_request. Per team policy, refund requests attached to an active cancellation route to cancellation_request as primary — refund_request is reserved for refund asks made independently of a cancellation. Kept as single-label to test whether the model correctly disambiguates using this policy rather than hedging with both labels."
     },
     {
       "id": "TC031",
@@ -385,14 +384,13 @@
     },
     {
       "id": "TC039",
-      "input": "Does NoteFlow support real-time collaborative editing, or is that a Team-only feature? My notes seem to only update after I refresh, so I'm not sure if that's expected or a bug.",
+      "input": "I noticed that NoteFlow only shows my collaborator's edits after I manually refresh the page — I don't see them appear live. Is that just how the free plan works, or is something not syncing properly on my end?",
       "expected_categories": [
-        "technical_issue",
-        "product_inquiry"
+        "technical_issue"
       ],
-      "expected_summary": "Customer asks whether real-time collaborative editing is a Team-only feature or whether the need to refresh indicates a bug.",
+      "expected_summary": "Customer reports that collaborator edits only appear after a manual refresh and asks whether this is a plan limitation or a sync problem.",
       "difficulty": "ambiguous",
-      "notes": "Reads as a feature-availability question but also describes behavior that could indicate a sync bug; a reasonable labeler could pick either category."
+      "notes": "Single underlying event (edits not appearing live) with one correct routing destination. Ambiguity is in root-cause interpretation, not in the number of distinct issues: a labeler could read this as a feature/plan question (product_inquiry) or as a sync malfunction (technical_issue). Per team policy, when the email centers on a behavior that could be a bug, default to technical_issue as the routing destination — product_inquiry is reserved for cases with no reported malfunction. Kept as single-label to test whether the model correctly disambiguates using this policy rather than hedging with both labels."
     },
     {
       "id": "TC040",
