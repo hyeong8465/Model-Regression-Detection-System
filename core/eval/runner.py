@@ -101,9 +101,18 @@ async def _run_case(
     # Note: ascore_summary() already retries internally inside LLMEvalModel
     # (Task 7) — it must NOT be wrapped in another with_retry_async layer here,
     # or a judge failure could trigger up to 3x3=9 calls instead of a bounded 3.
+    #
+    # Broad `except Exception` (deliberately, unlike elsewhere in this codebase):
+    # ascore_summary() calls into the third-party deepeval library's
+    # GEval.a_measure(), which can raise exception types we don't control
+    # (parse errors, validation errors, etc.) beyond just LLMError. Since
+    # run_evaluation() runs cases concurrently via asyncio.gather without
+    # return_exceptions=True, any exception that escapes _run_case aborts the
+    # entire batch — discarding every other case's results. _run_case must
+    # guarantee no single case's judge failure can take down the whole run.
     try:
         summary_score = await ascore_summary(case.input, result.summary, judge_client)
-    except LLMError as exc:
+    except Exception as exc:
         return CaseResult(
             case_id=case.id,
             status="error",

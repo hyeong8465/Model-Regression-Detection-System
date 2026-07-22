@@ -189,6 +189,42 @@ async def test_run_evaluation_computes_drift_once_seven_runs_exist(tmp_path, moc
     assert comparison.drift.rolling_avg == pytest.approx(1.0)
 
 
+async def test_run_evaluation_isolates_non_llm_error_judge_failure_to_one_case(tmp_path, mocker):
+    mocker.patch(
+        "core.eval.runner.ascore_summary",
+        mocker.AsyncMock(side_effect=[ValueError("deepeval parse error"), 4.0]),
+    )
+    db_path = tmp_path / "eval.db"
+    init_db(db_path)
+    dataset = [
+        _test_case("TC001", "billing_inquiry"),
+        _test_case("TC002", "technical_issue"),
+    ]
+    client = _FakeLLMClient(
+        "openai/gpt-4o-mini",
+        responses=[
+            _response_text("billing_inquiry", "Invoice question"),
+            _response_text("technical_issue", "Bug report"),
+        ],
+    )
+
+    comparison = await run_evaluation(
+        _prompt_config(), dataset, client, _FakeLLMClient("anthropic/claude-3.5-haiku"),
+        db_path, dataset_version="v1",
+    )
+
+    assert comparison is not None
+    saved = get_latest_run(db_path, dataset_version="v1")
+    results_by_id = {c.case_id: c for c in saved.case_results}
+    assert set(results_by_id) == {"TC001", "TC002"}
+
+    errored = [c for c in results_by_id.values() if c.status == "error"]
+    scored = [c for c in results_by_id.values() if c.status == "scored"]
+    assert len(errored) == 1
+    assert len(scored) == 1
+    assert scored[0].case_pass is True
+
+
 async def test_run_evaluation_runs_multiple_cases_concurrently(tmp_path, mocker):
     mocker.patch("core.eval.runner.ascore_summary", mocker.AsyncMock(return_value=4.0))
     db_path = tmp_path / "eval.db"
