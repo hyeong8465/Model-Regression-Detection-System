@@ -26,3 +26,6 @@ def test_v1_prompt_loads_and_classifies_end_to_end():
     result = classify("The app keeps crashing.", prompt_config, _FakeClient())
 
     assert result.category == "technical_issue"
+    assert result.raw_output == json.dumps(
+        {"category": "technical_issue", "summary": "App crash"}
+    )
