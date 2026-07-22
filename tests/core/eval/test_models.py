@@ -65,6 +65,24 @@ def test_case_result_rejects_invalid_status():
         )
 
 
+def test_case_result_requires_expected_category():
+    with pytest.raises(ValidationError):
+        CaseResult(
+            case_id="TC001",
+            status="scored",
+            category_match=True,
+            summary_score=4.5,
+            case_pass=True,
+            actual_category="billing_inquiry",
+            actual_summary="summary text",
+            raw_output='{"category": "billing_inquiry", "summary": "summary text"}',
+            latency_ms=120.0,
+            input_tokens=50,
+            output_tokens=20,
+            error_message=None,
+        )
+
+
 def _case(case_id="TC001", case_pass=True):
     return CaseResult(
         case_id=case_id,
