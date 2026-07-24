@@ -51,8 +51,12 @@ def _setup_common_mocks(mocker, status="pass", run_id="run-2"):
     function in core.eval.runner; mocker.patch auto-detects this (Python 3.8+
     unittest.mock behavior) and installs an AsyncMock, so `await`ing/`asyncio.run`ing
     the mocked call works without any extra setup."""
-    mocker.patch("cli.load_client_from_env", return_value=mocker.Mock())
-    mocker.patch("cli.load_judge_client_from_env", return_value=mocker.Mock())
+    client_mock = mocker.Mock()
+    load_client_mock = mocker.patch("cli.load_client_from_env", return_value=client_mock)
+
+    judge_client_mock = mocker.Mock()
+    load_judge_client_mock = mocker.patch("cli.load_judge_client_from_env", return_value=judge_client_mock)
+
     mocker.patch(
         "cli.load_thresholds_from_env",
         return_value=mocker.Mock(
@@ -62,8 +66,13 @@ def _setup_common_mocks(mocker, status="pass", run_id="run-2"):
             error_rate_threshold=0.10,
         ),
     )
-    mocker.patch("cli.load_prompt_config", return_value=mocker.Mock())
-    mocker.patch("cli.load_golden_dataset", return_value=[])
+
+    prompt_config_mock = mocker.Mock()
+    load_prompt_config_mock = mocker.patch("cli.load_prompt_config", return_value=prompt_config_mock)
+
+    dataset_mock = []
+    load_dataset_mock = mocker.patch("cli.load_golden_dataset", return_value=dataset_mock)
+
     init_db_mock = mocker.patch("cli.init_db")
     comparison = _comparison(status=status, run_id=run_id)
     run_evaluation_mock = mocker.patch("cli.run_evaluation", return_value=comparison)
@@ -79,6 +88,10 @@ def _setup_common_mocks(mocker, status="pass", run_id="run-2"):
         "generate_html_report": generate_html_report_mock,
         "comparison": comparison,
         "current_run": current_run,
+        "prompt_config": prompt_config_mock,
+        "dataset": dataset_mock,
+        "client": client_mock,
+        "judge_client": judge_client_mock,
     }
 
 
@@ -140,6 +153,12 @@ def test_run_command_calls_run_evaluation_with_correct_args(tmp_path, mocker, mo
     mocks["init_db"].assert_called_once_with("results/eval.db")
     mocks["run_evaluation"].assert_called_once()
     call_args = mocks["run_evaluation"].call_args[0]
+    # Verify first four arguments are in correct order and are the exact mocked objects
+    assert call_args[0] is mocks["prompt_config"]
+    assert call_args[1] is mocks["dataset"]
+    assert call_args[2] is mocks["client"]
+    assert call_args[3] is mocks["judge_client"]
+    # Verify remaining arguments
     assert call_args[4] == "results/eval.db"
     assert call_args[5] == "v1"
     assert call_args[6:10] == (0.03, 0.08, 0.90, 0.10)
