@@ -1,3 +1,4 @@
+# CI eval workflow trigger test (no semantic change)
 version: "v1"
 timestamp: "2026-07-14T00:00:00Z"
 system_prompt: >
