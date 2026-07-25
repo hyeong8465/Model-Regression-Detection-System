@@ -45,6 +45,7 @@ CREATE TABLE IF NOT EXISTS drift_metrics (
 
 
 def init_db(db_path: str | Path) -> None:
+    Path(db_path).parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(db_path)
     try:
         conn.executescript(_SCHEMA)
